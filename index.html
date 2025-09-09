@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dịch vụ sửa chữa điện lạnh tại nhà | Điều hòa - Tủ lạnh - Máy giặt</title>
+  <meta name="description" content="Dịch vụ sửa chữa điện lạnh tại nhà uy tín. Nhận sửa điều hòa, tủ lạnh, máy giặt tận nơi. Báo giá rõ ràng, thợ chuyên nghiệp, có mặt trong 30 phút. Gọi ngay!">
+  <meta name="keywords" content="sửa điều hòa tại nhà, sửa tủ lạnh, sửa máy giặt, thợ điện lạnh uy tín, sửa điện lạnh giá rẻ">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', sans-serif;}
+    body {background:#f5f7fa; color:#333; line-height:1.6;}
+    header {position:relative; overflow:hidden;}
+    .slider {position:relative; width:100%; height:80vh;}
+    .slides {display:flex; width:300%; height:100%; transition:transform 0.8s ease;}
+    .slide {flex:1; background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; color:#fff;}
+    .slide h1 {font-size:3rem; background:rgba(0,0,0,0.5); padding:20px; border-radius:10px;}
+    .slider-btn {position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.4); color:#fff; border:none; padding:10px 15px; cursor:pointer; border-radius:50%;}
+    .prev {left:20px;} .next {right:20px;}
+
+    section {padding:60px 20px;}
+    .container {max-width:1100px; margin:auto; text-align:center;}
+    h2 {font-size:2rem; margin-bottom:20px; color:#0077b6;}
+    p {margin-bottom:15px;}
+
+    /* Cards */
+    .cards {display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; margin-top:30px;}
+    .card {background:#fff; padding:20px; border-radius:15px; box-shadow:0 4px 10px rgba(0,0,0,0.1); transition:transform 0.3s;}
+    .card:hover {transform:translateY(-5px);}
+    .card h3 {color:#023e8a; margin-bottom:10px;}
+
+    /* Table */
+    table {width:100%; border-collapse:collapse; margin-top:20px; background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+    th,td {padding:15px; border-bottom:1px solid #eee;}
+    th {background:#0077b6; color:#fff; text-align:left;}
+    tr:hover {background:#f1faff;}
+
+    /* CTA button */
+    .btn {background:#ff6b35; color:#fff; padding:12px 25px; border:none; border-radius:8px; cursor:pointer; font-size:1rem; transition:0.3s;}
+    .btn:hover {background:#e85d2f;}
+
+    /* Popup Form */
+    .popup {display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center;}
+    .popup-content {background:#fff; padding:30px; border-radius:15px; width:90%; max-width:400px; position:relative;}
+    .popup-content h3 {margin-bottom:20px; color:#0077b6;}
+    .popup-content input, .popup-content textarea {width:100%; padding:12px; margin:10px 0; border:1px solid #ccc; border-radius:8px;}
+    .close {position:absolute; top:10px; right:15px; cursor:pointer; font-size:20px;}
+
+    footer {background:#023e8a; color:#fff; padding:20px; text-align:center;}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="slider">
+    <div class="slides" id="slides">
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1583225153075-4bf6a2a497bb?auto=format&fit=crop&w=1400&q=80');">
+        <h1>Dịch vụ sửa điều hòa tận nơi</h1>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1581090700227-4c4f50d8a3e2?auto=format&fit=crop&w=1400&q=80');">
+        <h1>Sửa chữa tủ lạnh chuyên nghiệp</h1>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1604014237744-f0a5ef4e34b9?auto=format&fit=crop&w=1400&q=80');">
+        <h1>Thợ sửa máy giặt uy tín</h1>
+      </div>
+    </div>
+    <button class="slider-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="slider-btn next" onclick="moveSlide(1)">&#10095;</button>
+  </div>
+</header>
+
+<section style="background:#e0f7fa;">
+  <div class="container">
+    <h2>Giới thiệu dịch vụ</h2>
+    <p>Chúng tôi chuyên sửa chữa điều hòa, tủ lạnh, máy giặt… với đội ngũ thợ có kinh nghiệm 10+ năm.</p>
+    <button class="btn" onclick="openPopup()">Đặt lịch ngay</button>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Các lỗi thường gặp</h2>
+    <div class="cards">
+      <div class="card"><h3>Máy giặt không vắt</h3><p>Nguyên nhân thường do động cơ, dây curoa hoặc bộ điều khiển.</p></div>
+      <div class="card"><h3>Điều hòa kêu to</h3><p>Có thể do dàn quạt, lắp đặt sai kỹ thuật hoặc thiếu gas.</p></div>
+      <div class="card"><h3>Tủ lạnh không lạnh</h3><p>Lỗi cảm biến, thiếu gas hoặc block yếu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f1faff;">
+  <div class="container">
+    <h2>Bảng giá tham khảo</h2>
+    <table>
+      <tr><th>Dịch vụ</th><th>Giá từ (VNĐ)</th></tr>
+      <tr><td>Sửa điều hòa</td><td>150,000</td></tr>
+      <tr><td>Sửa tủ lạnh</td><td>200,000</td></tr>
+      <tr><td>Sửa máy giặt</td><td>180,000</td></tr>
+      <tr><td>Bảo dưỡng điều hòa</td><td>120,000</td></tr>
+    </table>
+    <button class="btn" style="margin-top:20px;" onclick="openPopup()">Nhận báo giá chi tiết</button>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Vì sao chọn chúng tôi</h2>
+    <div class="cards">
+      <div class="card"><h3>Thợ đến trong 30 phút</h3></div>
+      <div class="card"><h3>Bảo hành sau sửa</h3></div>
+      <div class="card"><h3>Giá rõ ràng</h3></div>
+      <div class="card"><h3>Hỗ trợ 24/7</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- Popup Form -->
+<div class="popup" id="popupForm">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup()">&times;</span>
+    <h3>Đặt lịch sửa chữa</h3>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" id="name" placeholder="Họ và tên" required>
+      <input type="tel" id="phone" placeholder="Số điện thoại" required>
+      <textarea id="note" placeholder="Mô tả sự cố" rows="3"></textarea>
+      <button type="submit" class="btn">Gửi yêu cầu</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Điện lạnh 24/7 - Liên hệ: 0909.xxx.xxx</p>
+</footer>
+
+<script>
+  // Slider
+  let index=0;
+  function moveSlide(n){
+    const slides=document.getElementById("slides");
+    const total=slides.children.length;
+    index=(index+n+total)%total;
+    slides.style.transform=`translateX(-${index*100}%)`;
+  }
+  setInterval(()=>moveSlide(1),5000);
+
+  // Popup
+  function openPopup(){document.getElementById("popupForm").style.display="flex";}
+  function closePopup(){document.getElementById("popupForm").style.display="none";}
+
+  // Gửi dữ liệu về Telegram (thay token/chatId của bạn)
+  async function sendMessage(e){
+    e.preventDefault();
+    const name=document.getElementById("name").value;
+    const phone=document.getElementById("phone").value;
+    const note=document.getElementById("note").value;
+    const message=`📩 Yêu cầu sửa chữa:\n👤 Tên: ${name}\n📞 SĐT: ${phone}\n📝 Ghi chú: ${note}`;
+    const token="YOUR_TELEGRAM_BOT_TOKEN";
+    const chatId="YOUR_CHAT_ID";
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chat_id:chatId,text:message})
+    });
+    alert("Đã gửi yêu cầu, chúng tôi sẽ liên hệ sớm!");
+    closePopup();
+  }
+</script>
+
+</body>
+</html>
