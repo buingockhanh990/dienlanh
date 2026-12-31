@@ -741,6 +741,12 @@ booking-form {
   box-shadow: 0 0 0 2px var(--signal);
 }
 
+.form__price {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
 .form__error {
   color: var(--signal);
   font-size: 0.95rem;
@@ -1490,6 +1496,17 @@ contact-bar .btn {
   text-decoration-thickness: 3px;
 }
 
+.slide__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.slide__more span {
+  color: #ffc9a8;
+  font-weight: 700;
+}
+
 .ask {
   display: flex;
   align-items: center;
@@ -2030,4 +2047,9 @@ hero-slider .pause {
 /* Giữ chỗ cho form do JS dựng, để chân trang không bị đẩy xuống khi form hiện ra. */
 booking-form:empty {
   min-height: 780px;
+}
+
+.price-note {
+  margin-top: 14px;
+  color: var(--muted);
 }

@@ -43,6 +43,37 @@
     }
   };
 
+  const fillPrices = (root) => {
+    for (const node of root.querySelectorAll('[data-price]')) {
+      const value = config.prices[node.dataset.price];
+      node.textContent = value ? `${node.dataset.label ?? 'Từ'} ${value}` : 'Báo giá sau khi kiểm tra';
+    }
+  };
+
+  // Thêm giá vào dữ liệu dịch vụ có sẵn trên trang cho Google, để giá chỉ phải sửa ở config.
+  const addOfferSchema = () => {
+    const value = config.prices[document.querySelector('[data-service]')?.dataset.service];
+    if (!value) {
+      return;
+    }
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${document.querySelector('link[rel="canonical"]').href}#service`,
+      offers: {
+        '@type': 'Offer',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: Number(value.replaceAll(/\D/g, '')),
+          priceCurrency: 'VND',
+        },
+      },
+    });
+    document.head.append(script);
+  };
+
   const addBusinessSchema = () => {
     if (!isPhoneReady) {
       return;
@@ -177,6 +208,12 @@
     .replaceAll(/[\s.()+-]/g, '')
     .replace(/^(?:00)?840?/, '0');
 
+  const DEVICE_SERVICE = {
+    'Điều hòa': 'sua-dieu-hoa',
+    'Tủ lạnh': 'sua-tu-lanh',
+    'Máy giặt': 'sua-may-giat',
+  };
+
   class BookingForm extends HTMLElement {
     connectedCallback() {
       if (this.form) {
@@ -201,6 +238,7 @@
               <option>Tủ lạnh</option>
               <option>Máy giặt</option>
             </select>
+            <span class="form__price"><span data-price="sua-dieu-hoa" data-label="Giá từ"></span> (chưa gồm linh kiện phải thay)</span>
           </label>
           <label>Máy bị gì?
             <textarea name="note" rows="3" placeholder="Ví dụ: bật 18 độ vẫn không mát"></textarea>
@@ -230,6 +268,8 @@
       this.result = this.querySelector('[data-result]');
       this.button = this.querySelector('[type="submit"]');
       fillContacts(this);
+      this.showPrice();
+      this.form.elements.device.addEventListener('change', () => this.showPrice());
       this.form.addEventListener('submit', (event) => this.submit(event));
       this.form.addEventListener('input', ({ target }) => {
         if (target.getAttribute('aria-invalid') === 'true') {
@@ -239,10 +279,16 @@
       this.querySelector('[data-back]').addEventListener('click', () => this.toggleResult(false));
     }
 
+    showPrice() {
+      this.querySelector('[data-price]').dataset.price = DEVICE_SERVICE[this.form.elements.device.value];
+      fillPrices(this);
+    }
+
     prefill(device, note) {
       this.toggleResult(false);
       if (device) {
         this.form.elements.device.value = device;
+        this.showPrice();
       }
       if (note) {
         this.form.elements.note.value = note;
@@ -356,6 +402,7 @@
       this.button.textContent = 'Gửi yêu cầu';
       if (isSent) {
         this.form.reset();
+        this.showPrice();
         this.showResult(`Đã nhận yêu cầu. Chúng tôi sẽ gọi lại số ${data.get('phone')}. Nếu cần gấp, bạn gọi thợ ngay.`, '');
         return;
       }
@@ -541,6 +588,8 @@
   fillContacts(document);
   fillBusinessInfo();
   addBusinessSchema();
+  fillPrices(document);
+  addOfferSchema();
   setupMenu();
   customElements.define('hero-slider', HeroSlider);
   customElements.define('contact-bar', ContactBar);

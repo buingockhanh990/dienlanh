@@ -25,7 +25,7 @@
   <script src="js/config.js" defer></script>
   <script src="js/search-index.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Nạp gas điều hòa","image":"https://buingockhanh990.github.io/dienlanh/img/do-gas-1100.webp","serviceType":"Nạp gas điều hòa","areaServed":{"@type":"City","name":"Hà Nội"},"description":"Nạp gas điều hòa tại nhà ở Hà Nội cho máy dùng gas R32, R410A, R22. Đo áp suất, tìm chỗ rò trước khi nạp, báo giá theo lượng gas thực tế.","url":"https://buingockhanh990.github.io/dienlanh/nap-gas-dieu-hoa.html","provider":{"@type":"Organization","@id":"https://buingockhanh990.github.io/dienlanh/#business","name":"Điện lạnh 24/7","url":"https://buingockhanh990.github.io/dienlanh/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","@id":"https://buingockhanh990.github.io/dienlanh/nap-gas-dieu-hoa.html#service","name":"Nạp gas điều hòa","image":"https://buingockhanh990.github.io/dienlanh/img/do-gas-1100.webp","serviceType":"Nạp gas điều hòa","areaServed":{"@type":"City","name":"Hà Nội"},"description":"Nạp gas điều hòa tại nhà ở Hà Nội cho máy dùng gas R32, R410A, R22. Đo áp suất, tìm chỗ rò trước khi nạp, báo giá theo lượng gas thực tế.","url":"https://buingockhanh990.github.io/dienlanh/nap-gas-dieu-hoa.html","provider":{"@type":"Organization","@id":"https://buingockhanh990.github.io/dienlanh/#business","name":"Điện lạnh 24/7","url":"https://buingockhanh990.github.io/dienlanh/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://buingockhanh990.github.io/dienlanh/"},{"@type":"ListItem","position":2,"name":"Nạp gas điều hòa","item":"https://buingockhanh990.github.io/dienlanh/nap-gas-dieu-hoa.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bao lâu phải nạp gas điều hòa một lần?","acceptedAnswer":{"@type":"Answer","text":"Không có lịch nạp định kỳ. Hệ thống kín thì gas dùng được suốt đời máy. Chỉ nạp khi đo thấy thiếu và đã xử lý chỗ rò."}},{"@type":"Question","name":"Làm sao biết máy dùng gas gì?","acceptedAnswer":{"@type":"Answer","text":"Xem tem trên dàn nóng, mục Refrigerant hoặc Môi chất lạnh: R32, R410A hoặc R22. Không nạp lẫn các loại gas với nhau."}},{"@type":"Question","name":"Nạp gas điều hòa giá bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Giá phụ thuộc loại gas, lượng cần nạp và chỗ rò cần xử lý. Thợ đo áp suất rồi báo giá trước khi làm."}}]}</script>
 </head>
@@ -59,7 +59,7 @@
         <a class="btn btn--zalo" data-zalo href="lien-he.html">Chat Zalo</a>
         <a class="btn btn--line" data-tel href="lien-he.html">Gọi thợ</a>
       </div>
-          <ul class="facts"><li>Báo giá sau khi đo gas</li><li>Nội thành 30–60 phút</li><li>Bảo hành sau sửa</li></ul>
+          <ul class="facts" data-service="nap-gas-dieu-hoa"><li><span data-price="nap-gas-dieu-hoa" data-label="Giá từ">Báo giá trước khi sửa</span></li><li>Nội thành 30–60 phút</li><li>Bảo hành sau sửa</li></ul>
         </div>
         <div class="page-hero__photo"><img src="img/do-gas-800.webp" srcset="img/do-gas-800.webp 800w, img/do-gas-1100.webp 1100w" sizes="(max-width: 860px) 100vw, 560px" width="1100" height="1650" alt="Thợ dùng đồng hồ đo áp suất gas" fetchpriority="high"></div>
       </div>
@@ -81,6 +81,7 @@
         <h2>R32, R410A và R22 khác nhau thế nào?</h2>
         <div class="prose"><p>R22 là loại gas đời cũ, thường gặp trên máy đã dùng nhiều năm. R410A và R32 dùng cho máy đời mới hơn, trong đó phần lớn máy lạnh bán gần đây dùng R32.</p><p>Mỗi loại có áp suất và dầu máy nén riêng, nên không nạp lẫn. R410A là gas hỗn hợp, khi rò nhiều thợ thường phải xả hết và nạp lại theo cân. R32 bắt lửa nhẹ nên cần làm ở nơi thoáng.</p><p>Cách làm đúng là thử kín, hút chân không khi đã mở hệ thống, rồi cân lượng gas theo tem máy. Bạn có thể yêu cầu thợ cho xem đồng hồ đo trước và sau khi nạp.</p></div>
       </section>
+      
       <section>
         <h2>Thợ làm việc ra sao</h2>
         <ol class="steps">
