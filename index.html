@@ -30,76 +30,119 @@
 </head>
 <body>
   <a class="skip" href="#main">Tới nội dung chính</a>
-  <header class="header">
+  <header class="header header--over">
     <div class="wrap header__row">
       <a class="brand" href="index.html">Điện lạnh <b>24/7</b></a>
       <nav class="nav" id="nav" aria-label="Chính">
+        <a href="loi-thuong-gap.html">Tra lỗi</a>
         <a href="index.html#dich-vu">Dịch vụ</a>
-        <a href="index.html#loi">Lỗi thường gặp</a>
         <a href="ma-loi.html">Mã lỗi</a>
         <a href="bang-gia.html">Bảng giá</a>
         <a href="lien-he.html">Liên hệ</a>
       </nav>
       <button class="icon-btn search-btn" type="button" data-search aria-label="Tìm kiếm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg><span>Tìm kiếm</span></button>
       <a class="btn" data-tel href="lien-he.html">Gọi&nbsp;<span data-phone>thợ</span></a>
-      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger"></span></button>
     </div>
   </header>
 
   <main id="main">
     <section class="splash">
-      <div class="splash__photos">
-        <img src="img/dieu-hoa-800.webp" srcset="img/dieu-hoa-800.webp 800w, img/dieu-hoa-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 65vw" width="1600" height="1067" alt="Điều hòa treo tường trong phòng sáng" data-photo="Điều hòa" fetchpriority="high">
-        <img src="img/tu-lanh-800.webp" srcset="img/tu-lanh-800.webp 800w, img/tu-lanh-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 65vw" width="1600" height="1067" alt="Tủ lạnh nhiều cửa trong căn bếp hiện đại" data-photo="Tủ lạnh" loading="lazy" class="is-off">
-        <img src="img/may-giat-800.webp" srcset="img/may-giat-800.webp 800w, img/may-giat-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 65vw" width="1600" height="1067" alt="Vặn núm chọn chế độ trên máy giặt cửa trước" data-photo="Máy giặt" loading="lazy" class="is-off">
-      </div>
+      <div class="slide__photo is-active"><img src="img/dieu-hoa-800.webp" srcset="img/dieu-hoa-800.webp 800w, img/dieu-hoa-1600.webp 1600w" sizes="(max-width: 860px) 170vw, 100vw" width="1600" height="1067" alt="Điều hòa treo tường trong phòng sáng" fetchpriority="high"></div>
+      <div class="slide__photo"><img src="img/mo-tu-lanh-800.webp" srcset="img/mo-tu-lanh-800.webp 800w, img/mo-tu-lanh-1600.webp 1600w" sizes="(max-width: 860px) 170vw, 100vw" width="1600" height="1067" alt="Người phụ nữ lấy đồ trong tủ lạnh đang mở" loading="lazy"></div>
+      <div class="slide__photo"><img src="img/may-giat-800.webp" srcset="img/may-giat-800.webp 800w, img/may-giat-1600.webp 1600w" sizes="(max-width: 860px) 170vw, 100vw" width="1600" height="1067" alt="Vặn núm chọn chế độ trên máy giặt cửa trước" loading="lazy"></div>
+      <div class="slide__photo"><img src="img/tho-dan-nong-800.webp" srcset="img/tho-dan-nong-800.webp 800w, img/tho-dan-nong-1600.webp 1600w" sizes="(max-width: 860px) 170vw, 100vw" width="1600" height="1137" alt="Thợ đo áp suất gas ở dàn nóng ngoài trời" loading="lazy"></div>
       <div class="wrap splash__copy">
         <h1>Sửa điều&nbsp;hòa, tủ&nbsp;lạnh, máy&nbsp;giặt tại Hà&nbsp;Nội</h1>
-        <p class="lede">Nội thành có thợ sau khoảng 30–60 phút, xa hơn sẽ báo giờ cụ thể. Báo giá trước khi sửa, nhận yêu cầu 24/7.</p>
-        <div class="actions">
-          <a class="btn btn--big" data-tel href="lien-he.html">Gọi thợ ngay</a>
-          <a class="btn btn--big btn--zalo" data-zalo href="lien-he.html">Chat Zalo</a>
+        <div class="slides">
+          <div class="slide__text is-active"><p class="slide__title">Điều hòa không mát?</p><p>Thường do lưới lọc bẩn, thiếu gas hoặc cục nóng không chạy.</p><a href="dieu-hoa-khong-mat.html">Xem cách tự sửa</a></div>
+          <div class="slide__text"><p class="slide__title">Tủ lạnh không lạnh?</p><p>Kiểm tra gioăng, khe gió và block trước khi thức ăn hỏng.</p><a href="tu-lanh-khong-lanh.html">Xem cách tự sửa</a></div>
+          <div class="slide__text"><p class="slide__title">Máy giặt không vắt?</p><p>Phần lớn do đồ dồn một bên hoặc nước chưa xả hết.</p><a href="may-giat-khong-vat.html">Xem cách tự sửa</a></div>
+          <div class="slide__text"><p class="slide__title">Tự sửa không được?</p><p>Nội thành có thợ sau khoảng 30–60 phút, báo giá trước khi sửa.</p><a href="bang-gia.html">Xem bảng giá</a></div>
         </div>
+        <button class="ask" type="button" data-search><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg><span>Máy bị sao? Ví dụ: chảy nước, E10</span></button>
+        <div class="actions">
+          <a class="btn btn--big" data-tel href="lien-he.html"><svg class="icon icon--phone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1.020z"/></svg>Gọi thợ ngay</a>
+          <a class="btn btn--big btn--zalo" data-zalo href="lien-he.html"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.500 3 2 6.700 2 11.300c0 2.600 1.500 5 3.800 6.500L5 21l4-1.900c1 .2 2 .4 3 .4 5.500 0 10-3.700 10-8.200S17.500 3 12 3z"/></svg>Chat Zalo</a>
+        </div>
+        <hero-slider>
+          <button type="button" data-slide="0" aria-current="true"><i></i>Điều hòa</button>
+          <button type="button" data-slide="1" aria-current="false"><i></i>Tủ lạnh</button>
+          <button type="button" data-slide="2" aria-current="false"><i></i>Máy giặt</button>
+          <button type="button" data-slide="3" aria-current="false"><i></i>Gọi thợ</button>
+          <button class="pause" type="button" data-pause aria-label="Dừng tự chuyển ảnh"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause__bars" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pause__play" d="M8 5l11 7-11 7z"/></svg></button>
+        </hero-slider>
       </div>
     </section>
 
-    <section class="diagnose" aria-label="Chẩn đoán nhanh">
+    <section class="section" id="loi">
       <div class="wrap">
-        <fault-finder>
-          <div class="lcd" aria-live="polite">
-            <div class="lcd__top"><span data-out="device">Điều hòa</span><span>Khả năng cao</span></div>
-            <div class="lcd__symptom" data-out="symptom">Không mát</div>
-            <div class="lcd__cause" data-out="cause">Lưới lọc bẩn, thiếu gas, hoặc dàn nóng không chạy.</div>
-            <div class="lcd__price"><span>Từ</span><span class="lcd__digits" role="img" data-out="price" aria-label="150.000">150.000</span><span>đồng</span></div>
+        <div class="section__head section__head--row">
+          <h2>Máy nhà bạn đang bị làm sao?</h2>
+          <a href="loi-thuong-gap.html">Xem tất cả 22 lỗi</a>
+        </div>
+        <fault-tabs>
+          <div class="tabs" role="group" aria-label="Chọn thiết bị">
+            <button type="button" data-tab="Điều hòa" aria-pressed="true">Điều hòa</button>
+            <button type="button" data-tab="Tủ lạnh" aria-pressed="false">Tủ lạnh</button>
+            <button type="button" data-tab="Máy giặt" aria-pressed="false">Máy giặt</button>
           </div>
-          <div class="keys keys--device" role="group" aria-label="Chọn thiết bị">
-            <button class="key" type="button" data-pick="Điều hòa" aria-pressed="true">Điều hòa</button>
-            <button class="key" type="button" data-pick="Tủ lạnh" aria-pressed="false">Tủ lạnh</button>
-            <button class="key" type="button" data-pick="Máy giặt" aria-pressed="false">Máy giặt</button>
+          <div class="panel-device" data-panel="Điều hòa">
+            <div class="device-card">
+              <img src="img/dieu-hoa-800.webp" srcset="img/dieu-hoa-800.webp 800w, img/dieu-hoa-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 360px" width="1600" height="1067" alt="" loading="lazy">
+              <div><h3><a href="sua-dieu-hoa.html">Sửa điều hòa tại nhà</a></h3><strong>Từ 150.000đ</strong><button class="btn" type="button" data-booking data-device="Điều hòa">Đặt thợ</button></div>
+            </div>
+            <ul class="fault-grid">
+          <li><a href="dieu-hoa-khong-mat.html"><b>Điều hòa không mát</b><span>Lưới lọc bẩn, thiếu gas, hoặc dàn nóng không chạy.</span></a></li>
+          <li><a href="dieu-hoa-chay-nuoc.html"><b>Điều hòa chảy nước</b><span>Ống thoát nước tắc, máng nước bẩn, hoặc máy lắp nghiêng.</span></a></li>
+          <li><a href="dieu-hoa-keu-to.html"><b>Điều hòa kêu to</b><span>Quạt bám bụi, lắp đặt sai kỹ thuật, hoặc thiếu gas.</span></a></li>
+          <li><a href="dieu-hoa-khong-len-nguon.html"><b>Điều hòa không lên nguồn</b><span>Aptomat nhảy, remote hết pin, hoặc hỏng bo nguồn.</span></a></li>
+          <li><a href="dieu-hoa-tu-tat.html"><b>Điều hòa đang chạy tự tắt</b><span>Đang hẹn giờ, dàn nóng quá nhiệt, hoặc cảm biến lỗi.</span></a></li>
+          <li><a href="dieu-hoa-co-mui-hoi.html"><b>Điều hòa có mùi hôi</b><span>Nấm mốc ở dàn lạnh, máng nước bẩn, lưới lọc bám bụi.</span></a></li>
+          <li><a href="dieu-hoa-dong-tuyet.html"><b>Điều hòa bị đóng tuyết</b><span>Thiếu gas, lưới lọc bẩn, hoặc quạt dàn lạnh yếu.</span></a></li>
+          <li><a href="cuc-nong-dieu-hoa-khong-chay.html"><b>Cục nóng điều hòa không chạy</b><span>Hỏng tụ điện, đứt dây tín hiệu, hoặc lỗi bo mạch.</span></a></li>
+          <li><a href="remote-dieu-hoa-khong-nhan.html"><b>Remote điều hòa không nhận</b><span>Hết pin, bị khóa phím, hỏng mắt phát hoặc mắt nhận.</span></a></li>
+        </ul>
           </div>
-          <div class="keys keys--symptom" role="group" aria-label="Chọn tình trạng">
-            <a class="key" href="dieu-hoa-khong-mat.html" data-symptom data-of="Điều hòa" data-cause="Lưới lọc bẩn, thiếu gas, hoặc dàn nóng không chạy." data-price="150.000">Không mát</a>
-            <a class="key" href="dieu-hoa-chay-nuoc.html" data-symptom data-of="Điều hòa" data-cause="Ống thoát nước tắc, máng nước bẩn, hoặc máy lắp nghiêng." data-price="150.000">Chảy nước</a>
-            <a class="key" href="dieu-hoa-keu-to.html" data-symptom data-of="Điều hòa" data-cause="Quạt bám bụi, lắp đặt sai kỹ thuật, hoặc thiếu gas." data-price="150.000">Kêu to</a>
-            <a class="key" href="ma-loi.html" data-symptom data-of="Điều hòa" data-cause="Ghi lại mã trên remote hoặc dàn lạnh rồi tra bảng mã." data-price="150.000">Báo mã lỗi</a>
-            <a class="key" href="tu-lanh-khong-lanh.html" data-symptom data-of="Tủ lạnh" data-cause="Lỗi cảm biến, thiếu gas, hoặc block yếu." data-price="200.000" hidden>Không lạnh</a>
-            <a class="key" href="tu-lanh-dong-tuyet.html" data-symptom data-of="Tủ lạnh" data-cause="Gioăng cửa hở, hỏng điện trở xả đá hoặc cảm biến." data-price="200.000" hidden>Đóng tuyết</a>
-            <a class="key" href="sua-tu-lanh.html" data-symptom data-of="Tủ lạnh" data-cause="Lỗ thoát nước xả đá bị tắc hoặc đóng băng." data-price="200.000" hidden>Rỉ nước</a>
-            <a class="key" href="sua-tu-lanh.html" data-symptom data-of="Tủ lạnh" data-cause="Tủ kê lệch, quạt chạm đá, hoặc block xuống cấp." data-price="200.000" hidden>Kêu to</a>
-            <a class="key" href="may-giat-khong-vat.html" data-symptom data-of="Máy giặt" data-cause="Đồ lệch tải, dây curoa, động cơ hoặc bộ điều khiển." data-price="180.000" hidden>Không vắt</a>
-            <a class="key" href="may-giat-khong-xa-nuoc.html" data-symptom data-of="Máy giặt" data-cause="Lưới lọc bơm tắc, ống xả gập, hoặc hỏng bơm xả." data-price="180.000" hidden>Không xả nước</a>
-            <a class="key" href="sua-may-giat.html" data-symptom data-of="Máy giặt" data-cause="Máy kê lệch, giặt quá tải, hoặc giảm xóc yếu." data-price="180.000" hidden>Rung lắc</a>
-            <a class="key" href="ma-loi.html" data-symptom data-of="Máy giặt" data-cause="Ghi lại mã trên màn hình rồi tra bảng mã." data-price="180.000" hidden>Báo mã lỗi</a>
+          <div class="panel-device" data-panel="Tủ lạnh" hidden>
+            <div class="device-card">
+              <img src="img/tu-lanh-800.webp" srcset="img/tu-lanh-800.webp 800w, img/tu-lanh-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 360px" width="1600" height="1067" alt="" loading="lazy">
+              <div><h3><a href="sua-tu-lanh.html">Sửa tủ lạnh tại nhà</a></h3><strong>Từ 200.000đ</strong><button class="btn" type="button" data-booking data-device="Tủ lạnh">Đặt thợ</button></div>
+            </div>
+            <ul class="fault-grid">
+          <li><a href="tu-lanh-khong-lanh.html"><b>Tủ lạnh không lạnh</b><span>Lỗi cảm biến, thiếu gas, hoặc block yếu.</span></a></li>
+          <li><a href="tu-lanh-dong-tuyet.html"><b>Tủ lạnh đóng tuyết</b><span>Gioăng cửa hở, hỏng điện trở xả đá hoặc cảm biến.</span></a></li>
+          <li><a href="tu-lanh-ngan-mat-khong-lanh.html"><b>Tủ lạnh ngăn mát không lạnh</b><span>Quạt gió hỏng, khe gió đóng tuyết, hoặc bộ xả đá lỗi.</span></a></li>
+          <li><a href="tu-lanh-chay-nuoc.html"><b>Tủ lạnh bị chảy nước</b><span>Lỗ thoát nước tắc, khay nước đầy, hoặc gioăng hở.</span></a></li>
+          <li><a href="tu-lanh-keu-to.html"><b>Tủ lạnh kêu to</b><span>Tủ kê lệch, quạt chạm đá, hoặc block xuống cấp.</span></a></li>
+          <li><a href="tu-lanh-nong-hai-ben.html"><b>Tủ lạnh nóng hai bên hông</b><span>Dàn nóng nằm ở hai bên vỏ tủ. Quá nóng là do tản nhiệt kém.</span></a></li>
+        </ul>
           </div>
-          <div class="finder__cta">
-            <button class="btn" type="button" data-booking>Đặt thợ</button>
-            <a class="btn btn--line" data-out="link" href="dieu-hoa-khong-mat.html">Xem chi tiết</a>
+          <div class="panel-device" data-panel="Máy giặt" hidden>
+            <div class="device-card">
+              <img src="img/may-giat-trang-800.webp" srcset="img/may-giat-trang-800.webp 800w, img/may-giat-trang-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 360px" width="1600" height="1067" alt="" loading="lazy">
+              <div><h3><a href="sua-may-giat.html">Sửa máy giặt tại nhà</a></h3><strong>Từ 180.000đ</strong><button class="btn" type="button" data-booking data-device="Máy giặt">Đặt thợ</button></div>
+            </div>
+            <ul class="fault-grid">
+          <li><a href="may-giat-khong-vat.html"><b>Máy giặt không vắt</b><span>Đồ lệch tải, dây curoa, động cơ hoặc bộ điều khiển.</span></a></li>
+          <li><a href="may-giat-khong-xa-nuoc.html"><b>Máy giặt không xả nước</b><span>Lưới lọc bơm tắc, ống xả gập, hoặc hỏng bơm xả.</span></a></li>
+          <li><a href="may-giat-khong-cap-nuoc.html"><b>Máy giặt không cấp nước</b><span>Khóa nước đóng, lưới lọc van cấp bẩn, hoặc nước yếu.</span></a></li>
+          <li><a href="may-giat-rung-lac.html"><b>Máy giặt rung lắc mạnh, kêu to</b><span>Máy kê lệch, đồ dồn một bên, hoặc giảm xóc yếu.</span></a></li>
+          <li><a href="may-giat-khong-len-nguon.html"><b>Máy giặt không lên nguồn</b><span>Ổ cắm mất điện, đứt cầu chì, hoặc hỏng bo mạch.</span></a></li>
+          <li><a href="may-giat-khong-mo-duoc-cua.html"><b>Máy giặt không mở được cửa</b><span>Còn nước trong lồng, chưa hết thời gian khóa, hỏng khóa cửa.</span></a></li>
+          <li><a href="may-giat-ro-ri-nuoc.html"><b>Máy giặt bị rò rỉ nước</b><span>Lỏng ống cấp, tuột ống xả, rách gioăng, hoặc hở phớt.</span></a></li>
+        </ul>
           </div>
-        </fault-finder>
+        </fault-tabs>
+        <ul class="promises">
+          <li><b>30–60 phút</b> có thợ ở nội thành, xa hơn báo giờ cụ thể</li>
+          <li><b>Báo giá trước</b> bạn đồng ý thì thợ mới sửa</li>
+          <li><b>Có bảo hành</b> ghi rõ trên phiếu sửa chữa</li>
+        </ul>
       </div>
     </section>
 
-    <section class="section" id="dich-vu">
+    <section class="section section--ice" id="dich-vu">
       <div class="wrap">
         <div class="section__head"><h2>Dịch vụ tại nhà ở Hà Nội</h2></div>
         <div class="services">
@@ -144,24 +187,6 @@
             </div>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="section section--ice" id="loi">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Lỗi thường gặp và cách tự kiểm tra</h2>
-          <p class="lede">Nhiều lỗi bạn tự xử lý được trong vài phút. Xem trước, không được thì hãy gọi thợ.</p>
-        </div>
-        <ul class="fault-list">
-          <li><a href="dieu-hoa-khong-mat.html"><b>Điều hòa không mát</b><span>Lưới lọc bẩn, thiếu gas, hoặc dàn nóng không chạy.</span></a></li>
-          <li><a href="dieu-hoa-chay-nuoc.html"><b>Điều hòa chảy nước</b><span>Ống thoát nước tắc, máng nước bẩn, hoặc máy lắp nghiêng.</span></a></li>
-          <li><a href="dieu-hoa-keu-to.html"><b>Điều hòa kêu to</b><span>Quạt bám bụi, lắp đặt sai kỹ thuật, hoặc thiếu gas.</span></a></li>
-          <li><a href="tu-lanh-khong-lanh.html"><b>Tủ lạnh không lạnh</b><span>Lỗi cảm biến, thiếu gas, hoặc block yếu.</span></a></li>
-          <li><a href="tu-lanh-dong-tuyet.html"><b>Tủ lạnh đóng tuyết</b><span>Gioăng cửa hở, hỏng điện trở xả đá hoặc cảm biến.</span></a></li>
-          <li><a href="may-giat-khong-vat.html"><b>Máy giặt không vắt</b><span>Đồ lệch tải, dây curoa, động cơ hoặc bộ điều khiển.</span></a></li>
-          <li><a href="may-giat-khong-xa-nuoc.html"><b>Máy giặt không xả nước</b><span>Lưới lọc bơm tắc, ống xả gập, hoặc hỏng bơm xả.</span></a></li>
-        </ul>
       </div>
     </section>
 
@@ -284,6 +309,7 @@
           <li><a href="tu-lanh-dong-tuyet.html">Tủ lạnh đóng tuyết</a></li>
           <li><a href="may-giat-khong-vat.html">Máy giặt không vắt</a></li>
           <li><a href="may-giat-khong-xa-nuoc.html">Máy giặt không xả nước</a></li>
+          <li><a href="loi-thuong-gap.html">Tất cả lỗi</a></li>
         </ul>
       </div>
       <div>

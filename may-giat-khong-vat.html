@@ -26,7 +26,7 @@
   <script src="js/search-index.js" defer></script>
   <script src="js/main.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Máy giặt không vắt: 5 bước tự xử lý và nguyên nhân","description":"Máy giặt không vắt thường do đồ dồn một bên, chưa xả hết nước, dây curoa hoặc động cơ hỏng. Cách tự kiểm tra trước khi gọi thợ.","image":"https://buingockhanh990.github.io/dienlanh/img/may-giat-1600.webp","inLanguage":"vi","datePublished":"2026-12-31","dateModified":"2026-12-31","mainEntityOfPage":"https://buingockhanh990.github.io/dienlanh/may-giat-khong-vat.html","author":{"@type":"Organization","name":"Điện lạnh 24/7","url":"https://buingockhanh990.github.io/dienlanh/"},"publisher":{"@type":"Organization","name":"Điện lạnh 24/7","url":"https://buingockhanh990.github.io/dienlanh/"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://buingockhanh990.github.io/dienlanh/"},{"@type":"ListItem","position":2,"name":"Máy giặt không vắt","item":"https://buingockhanh990.github.io/dienlanh/may-giat-khong-vat.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://buingockhanh990.github.io/dienlanh/"},{"@type":"ListItem","position":2,"name":"Tra lỗi","item":"https://buingockhanh990.github.io/dienlanh/loi-thuong-gap.html"},{"@type":"ListItem","position":3,"name":"Máy giặt không vắt","item":"https://buingockhanh990.github.io/dienlanh/may-giat-khong-vat.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Máy giặt vắt không khô là vì sao?","acceptedAnswer":{"@type":"Answer","text":"Có thể do chọn tốc độ vắt thấp, giặt quá nhiều đồ hoặc dây curoa bị trượt."}},{"@type":"Question","name":"Mã UE hoặc UB là lỗi gì?","acceptedAnswer":{"@type":"Answer","text":"Trên máy LG và Samsung, đây là lỗi mất cân bằng khi vắt. Trải đều đồ rồi vắt lại."}}]}</script>
 </head>
 <body>
@@ -35,15 +35,15 @@
     <div class="wrap header__row">
       <a class="brand" href="index.html">Điện lạnh <b>24/7</b></a>
       <nav class="nav" id="nav" aria-label="Chính">
+        <a href="loi-thuong-gap.html">Tra lỗi</a>
         <a href="index.html#dich-vu">Dịch vụ</a>
-        <a href="index.html#loi">Lỗi thường gặp</a>
         <a href="ma-loi.html">Mã lỗi</a>
         <a href="bang-gia.html">Bảng giá</a>
         <a href="lien-he.html">Liên hệ</a>
       </nav>
       <button class="icon-btn search-btn" type="button" data-search aria-label="Tìm kiếm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l5 5"/></svg><span>Tìm kiếm</span></button>
       <a class="btn" data-tel href="lien-he.html">Gọi&nbsp;<span data-phone>thợ</span></a>
-      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="burger"></span></button>
     </div>
   </header>
 
@@ -51,11 +51,11 @@
     <section class="hero page-hero">
       <div class="wrap page-hero__grid">
         <div class="hero__copy">
-          <nav aria-label="Vị trí trang"><ol class="crumbs"><li><a href="index.html">Trang chủ</a></li><li aria-current="page">Máy giặt không vắt</li></ol></nav>
-          <h1>Máy&nbsp;giặt không vắt</h1>
+          <nav aria-label="Vị trí trang"><ol class="crumbs"><li><a href="index.html">Trang chủ</a></li><li><a href="loi-thuong-gap.html">Tra lỗi</a></li><li aria-current="page">Máy giặt không vắt</li></ol></nav>
+          <h1>Máy&nbsp;giặt không vắt: nguyên nhân và cách sửa</h1>
           <p class="lede">Đồ dồn về một bên là nguyên nhân thường gặp và bạn tự xử lý được. Nếu trong lồng còn nước, lỗi nằm ở phần xả.</p>
           <div class="actions">
-        <button class="btn" type="button" data-booking data-device="Máy giặt">Đặt thợ</button>
+        <button class="btn" type="button" data-booking data-device="Máy giặt" data-note="Máy giặt không vắt">Đặt thợ</button>
         <a class="btn btn--zalo" data-zalo href="lien-he.html">Chat Zalo</a>
         <a class="btn btn--line" data-tel href="lien-he.html">Gọi thợ</a>
       </div>
@@ -64,6 +64,15 @@
       </div>
     </section>
     <div class="wrap section stack">
+      <section>
+        <h2>Máy của bạn giống trường hợp nào?</h2>
+        <ul class="cases">
+          <li><h3>Lồng quay nhẹ rồi dừng, báo UE</h3><p><b>Do đâu:</b> Đồ dồn một bên.</p><p><b>Xử lý:</b> Trải đều đồ, bớt đồ nặng rồi vắt lại.</p></li>
+          <li><h3>Trong lồng còn nước</h3><p><b>Do đâu:</b> Lỗi xả nước.</p><p><b>Xử lý:</b> Kiểm tra ống xả và lưới lọc bơm.</p></li>
+          <li><h3>Có tiếng động cơ, lồng không quay</h3><p><b>Do đâu:</b> Dây curoa đứt hoặc trượt.</p><p><b>Xử lý:</b> Rút điện, gọi thợ thay dây.</p></li>
+          <li><h3>Lồng lắc mạnh rồi ngắt</h3><p><b>Do đâu:</b> Ty treo, giảm xóc yếu.</p><p><b>Xử lý:</b> Cân lại chân máy. Còn lắc thì thay ty hoặc giảm xóc.</p></li>
+        </ul>
+      </section>
       <section class="split">
         <div class="split__side">
           <h2>Tự kiểm tra trước</h2>
@@ -109,10 +118,14 @@
         </div>
       </section>
       <section>
-        <h2>Xem thêm</h2>
-        <ul class="fault-list">
+        <h2>Lỗi khác của máy giặt</h2>
+        <ul class="fault-grid">
           <li><a href="may-giat-khong-xa-nuoc.html"><b>Máy giặt không xả nước</b><span>Lưới lọc bơm tắc, ống xả gập, hoặc hỏng bơm xả.</span></a></li>
-          <li><a href="ma-loi.html"><b>Bảng mã lỗi</b><span>Tra mã lỗi điều hòa và máy giặt theo hãng.</span></a></li>
+          <li><a href="may-giat-khong-cap-nuoc.html"><b>Máy giặt không cấp nước</b><span>Khóa nước đóng, lưới lọc van cấp bẩn, hoặc nước yếu.</span></a></li>
+          <li><a href="may-giat-rung-lac.html"><b>Máy giặt rung lắc mạnh, kêu to</b><span>Máy kê lệch, đồ dồn một bên, hoặc giảm xóc yếu.</span></a></li>
+          <li><a href="may-giat-khong-len-nguon.html"><b>Máy giặt không lên nguồn</b><span>Ổ cắm mất điện, đứt cầu chì, hoặc hỏng bo mạch.</span></a></li>
+          <li><a href="may-giat-khong-mo-duoc-cua.html"><b>Máy giặt không mở được cửa</b><span>Còn nước trong lồng, chưa hết thời gian khóa, hỏng khóa cửa.</span></a></li>
+          <li><a href="may-giat-ro-ri-nuoc.html"><b>Máy giặt bị rò rỉ nước</b><span>Lỏng ống cấp, tuột ống xả, rách gioăng, hoặc hở phớt.</span></a></li>
         </ul>
       </section>
     </div>
@@ -156,6 +169,7 @@
           <li><a href="tu-lanh-dong-tuyet.html">Tủ lạnh đóng tuyết</a></li>
           <li><a href="may-giat-khong-vat.html">Máy giặt không vắt</a></li>
           <li><a href="may-giat-khong-xa-nuoc.html">Máy giặt không xả nước</a></li>
+          <li><a href="loi-thuong-gap.html">Tất cả lỗi</a></li>
         </ul>
       </div>
       <div>

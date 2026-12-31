@@ -3,6 +3,8 @@
   const digits = (value) => value.replaceAll(/[^\dx]/g, '');
   const phone = digits(config.phone);
   const zalo = digits(config.zalo || config.phone);
+  // Chủ trang có thể để lại dấu cách khi xóa link trong config.
+  const sheetUrl = config.sheetUrl.trim();
   const isPhoneReady = /^\d{8,11}$/.test(phone);
   const isZaloReady = /^\d{8,20}$/.test(zalo);
   const zaloUrl = `https://zalo.me/${zalo}`;
@@ -65,18 +67,104 @@
     document.head.append(script);
   };
 
+  const icon = (name, path) => `<svg class="icon icon--${name}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg>`;
+  const PHONE_ICON = icon('phone', 'M6.6 10.8a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1.020z');
+  const CHAT_ICON = icon('chat', 'M12 3C6.500 3 2 6.700 2 11.300c0 2.600 1.500 5 3.800 6.500L5 21l4-1.900c1 .2 2 .4 3 .4 5.500 0 10-3.700 10-8.200S17.500 3 12 3z');
+  const CALENDAR_ICON = icon('calendar', 'M7 2v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 10h14v9H5z');
+
+  // Slider đầu trang chủ. Thanh tiến trình CSS chạy hết thì sang ảnh kế,
+  // nên máy bật giảm chuyển động sẽ không tự chạy.
+  class HeroSlider extends HTMLElement {
+    connectedCallback() {
+      this.splash = this.closest('.splash');
+      this.photos = [...this.splash.querySelectorAll('.slide__photo')];
+      this.texts = [...this.splash.querySelectorAll('.slide__text')];
+      this.buttons = [...this.querySelectorAll('[data-slide]')];
+      this.pause = this.querySelector('[data-pause]');
+      this.current = 0;
+      this.addEventListener('animationend', () => this.move(1));
+      this.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-slide]');
+        if (button) {
+          this.stop();
+          this.move(Number(button.dataset.slide) - this.current);
+        }
+        if (event.target.closest('[data-pause]')) {
+          this.toggle();
+        }
+      });
+      this.listenSwipe();
+      this.watchHeader();
+    }
+
+    // Header trong suốt khi nằm trên ảnh, đổi nền trắng trước khi chữ trôi xuống dưới nó.
+    watchHeader() {
+      const header = document.querySelector('.header--over');
+      new IntersectionObserver(([entry]) => {
+        header.classList.toggle('is-solid', !entry.isIntersecting);
+      }, { rootMargin: '-70px 0px 0px' }).observe(this.splash.querySelector('h1'));
+    }
+
+    listenSwipe() {
+      let start = null;
+      this.splash.addEventListener('touchstart', (event) => {
+        start = event.touches[0];
+      }, { passive: true });
+      this.splash.addEventListener('touchend', (event) => {
+        const end = event.changedTouches[0];
+        const x = end.clientX - start.clientX;
+        const y = end.clientY - start.clientY;
+        if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) {
+          this.stop();
+          this.move(x < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    stop() {
+      this.classList.add('is-paused');
+      this.pause.setAttribute('aria-label', 'Tự chuyển ảnh');
+    }
+
+    toggle() {
+      const isPaused = this.classList.toggle('is-paused');
+      this.pause.setAttribute('aria-label', isPaused ? 'Tự chuyển ảnh' : 'Dừng tự chuyển ảnh');
+    }
+
+    move(step) {
+      if (step === 0) {
+        return;
+      }
+      const previous = this.current;
+      this.current = (previous + step + this.photos.length) % this.photos.length;
+      this.splash.classList.add('has-moved');
+      this.splash.classList.toggle('is-back', step < 0);
+      this.photos.forEach((photo, index) => {
+        photo.classList.toggle('is-active', index === this.current);
+        photo.classList.toggle('is-leaving', index === previous);
+      });
+      this.texts.forEach((text, index) => text.classList.toggle('is-active', index === this.current));
+      this.buttons.forEach((button, index) => button.setAttribute('aria-current', String(index === this.current)));
+    }
+  }
+
   class ContactBar extends HTMLElement {
     connectedCallback() {
       this.innerHTML = `
-        <a class="btn btn--zalo" data-zalo href="lien-he.html">Chat Zalo</a>
-        <a class="btn btn--line" data-tel href="lien-he.html">Gọi thợ</a>
-        <button class="btn" type="button" data-booking>Đặt lịch</button>`;
+        <a class="btn btn--zalo" data-zalo href="lien-he.html">${CHAT_ICON}Chat Zalo</a>
+        <a class="btn btn--line" data-tel href="lien-he.html">${PHONE_ICON}Gọi thợ</a>
+        <button class="btn" type="button" data-booking>${CALENDAR_ICON}Đặt lịch</button>`;
       fillContacts(this);
-      const finder = document.querySelector('fault-finder');
-      if (finder) {
+      this.hideWhile('.splash .actions', 'is-covered');
+      this.hideWhile('.splash .actions, .page-hero .actions', 'is-doubled');
+    }
+
+    hideWhile(selector, className) {
+      const target = document.querySelector(selector);
+      if (target) {
         new IntersectionObserver(([entry]) => {
-          this.classList.toggle('is-covered', entry.isIntersecting);
-        }).observe(finder);
+          this.classList.toggle(className, entry.isIntersecting);
+        }).observe(target);
       }
     }
   }
@@ -88,13 +176,13 @@
       }
       this.innerHTML = `
         <form class="form" novalidate>
-          <label>Họ và tên
-            <input name="name" autocomplete="name" required>
-          </label>
           <label>Số điện thoại
             <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
           </label>
-          <label>Địa chỉ
+          <label>Họ và tên (không bắt buộc)
+            <input name="name" autocomplete="name">
+          </label>
+          <label>Địa chỉ (không bắt buộc)
             <input name="address" autocomplete="street-address">
           </label>
           <label>Thiết bị
@@ -108,24 +196,30 @@
             <textarea name="note" rows="3" placeholder="Ví dụ: bật 18 độ vẫn không mát"></textarea>
           </label>
           <label class="consent">
+            <input name="invoice" type="checkbox">
+            <span>Tôi cần xuất hóa đơn</span>
+          </label>
+          <label class="consent">
             <input name="consent" type="checkbox" required>
             <span>Tôi đồng ý cho Điện lạnh 24/7 dùng thông tin trên và chuyển cho thợ sửa chữa độc lập nhận việc, để liên hệ, sửa chữa và bảo hành, theo <a href="chinh-sach-bao-mat.html" target="_blank">Chính sách bảo mật</a>.</span>
           </label>
+          <input name="trap" hidden tabindex="-1" autocomplete="off">
           <p class="form__error" role="alert" hidden></p>
-          <button class="btn" type="submit">Tạo yêu cầu gửi Zalo</button>
+          <button class="btn" type="submit">Gửi yêu cầu</button>
         </form>
         <div class="form" data-result hidden>
           <p data-status role="status"></p>
           <textarea rows="10" readonly aria-label="Nội dung yêu cầu"></textarea>
           <div class="actions">
-            <a class="btn btn--zalo" data-zalo href="lien-he.html">Mở Zalo để gửi</a>
+            <a class="btn btn--zalo" data-zalo href="lien-he.html">Chat Zalo</a>
             <a class="btn btn--line" data-tel href="lien-he.html">Gọi thợ</a>
-            <button class="btn btn--line" type="button" data-back>Sửa lại</button>
+            <button class="btn btn--line" type="button" data-back>Quay lại form</button>
           </div>
         </div>`;
       this.form = this.querySelector('form');
       this.result = this.querySelector('[data-result]');
       this.error = this.querySelector('.form__error');
+      this.button = this.querySelector('[type="submit"]');
       fillContacts(this);
       this.form.addEventListener('submit', (event) => this.submit(event));
       this.querySelector('[data-back]').addEventListener('click', () => this.toggleResult(false));
@@ -147,10 +241,8 @@
     }
 
     validate() {
-      const { name, phone: tel, consent } = this.form.elements;
-      const isNameValid = name.value.trim() !== '';
+      const { phone: tel, consent } = this.form.elements;
       const isTelValid = /^(0|84)\d{9}$/.test(tel.value.replaceAll(/\D/g, ''));
-      name.setAttribute('aria-invalid', String(!isNameValid));
       tel.setAttribute('aria-invalid', String(!isTelValid));
       consent.setAttribute('aria-invalid', String(!consent.checked));
       let message = '';
@@ -162,44 +254,81 @@
         message = 'Số điện thoại cần đủ 10 số, bắt đầu bằng 0.';
         tel.focus();
       }
-      if (!isNameValid) {
-        message = 'Bạn chưa nhập họ và tên.';
-        name.focus();
-      }
       this.error.textContent = message;
       this.error.hidden = message === '';
       return message === '';
     }
 
-    async submit(event) {
-      event.preventDefault();
-      if (!this.validate()) {
-        return;
-      }
-      const data = new FormData(this.form);
-      const text = [
+    composeText(data) {
+      return [
         'Yêu cầu sửa chữa',
-        `Tên: ${data.get('name').trim()}`,
         `SĐT: ${data.get('phone').trim()}`,
+        `Tên: ${data.get('name').trim() || 'chưa ghi'}`,
         `Địa chỉ: ${data.get('address').trim() || 'chưa ghi'}`,
         `Thiết bị: ${data.get('device')}`,
         `Tình trạng: ${data.get('note').trim() || 'chưa ghi'}`,
+        `Xuất hóa đơn: ${data.has('invoice') ? 'có' : 'không'}`,
         // Dòng này là bằng chứng đồng ý, được lưu lại trong tin nhắn Zalo.
         `Tôi đồng ý cho Điện lạnh 24/7 dùng và chuyển thông tin này cho thợ nhận việc để liên hệ, sửa chữa và bảo hành (${new Date().toLocaleString('vi-VN')}).`,
       ].join('\n');
-      this.result.querySelector('textarea').value = text;
-      // Zalo không nhận tin nhắn soạn sẵn qua link nên phải chép vào clipboard cho khách dán.
-      let status = 'Đã chép nội dung. Mở Zalo, dán vào khung chat rồi bấm gửi.';
+    }
+
+    async sendToSheet(data) {
+      try {
+        // URLSearchParams giữ request ở dạng đơn giản, vì Apps Script không trả lời CORS preflight.
+        const response = await fetch(sheetUrl, {
+          method: 'POST',
+          body: new URLSearchParams(data),
+          signal: AbortSignal.timeout(20000),
+        });
+        const result = await response.json();
+        return result.ok === true;
+      } catch {
+        return false;
+      }
+    }
+
+    // Zalo không nhận tin nhắn soạn sẵn qua link nên phải chép vào clipboard cho khách dán.
+    async showZaloText(status, data) {
+      const text = this.composeText(data);
+      let guide = 'Nội dung đã được chép, bạn mở Zalo, dán vào khung chat rồi gửi.';
       try {
         await navigator.clipboard.writeText(text);
       } catch {
-        status = 'Hãy chép nội dung dưới đây, mở Zalo rồi dán vào khung chat.';
+        guide = 'Bạn chép nội dung dưới đây, mở Zalo rồi dán vào khung chat để gửi.';
       }
-      if (!isZaloReady) {
-        status = 'Trang chưa có số Zalo. Chủ trang cần điền số trong js/config.js.';
-      }
+      this.showResult(`${status}${guide}`, text);
+    }
+
+    showResult(status, text) {
+      const message = this.result.querySelector('textarea');
+      message.value = text;
+      message.hidden = text === '';
       this.querySelector('[data-status]').textContent = status;
       this.toggleResult(true);
+    }
+
+    async submit(event) {
+      event.preventDefault();
+      if (this.button.disabled || !this.validate()) {
+        return;
+      }
+      const data = new FormData(this.form);
+      if (!sheetUrl) {
+        this.showZaloText('', data);
+        return;
+      }
+      this.button.disabled = true;
+      this.button.textContent = 'Đang gửi…';
+      const isSent = await this.sendToSheet(data);
+      this.button.disabled = false;
+      this.button.textContent = 'Gửi yêu cầu';
+      if (isSent) {
+        this.form.reset();
+        this.showResult(`Đã nhận yêu cầu. Chúng tôi sẽ gọi lại số ${data.get('phone').trim()}. Nếu cần gấp, bạn gọi thợ ngay.`, '');
+        return;
+      }
+      this.showZaloText('Chưa gửi được yêu cầu. Bạn có thể gọi thợ hoặc gửi qua Zalo. ', data);
     }
   }
 
@@ -246,7 +375,7 @@
       }));
       this.dialog = createDialog('Tìm kiếm', 'dialog--search', `
         <form role="search">
-          <input type="search" autocomplete="off" aria-label="Từ khóa" placeholder="Tên lỗi, dịch vụ hoặc mã lỗi">
+          <input type="search" autocomplete="off" aria-label="Từ khóa" placeholder="Ví dụ: tủ lạnh chảy nước">
         </form>
         <ul class="results"></ul>
         <div class="empty" hidden>
@@ -310,75 +439,22 @@
     }
   }
 
-  const SEGMENTS = [
-    'M4 1h12l-3 4H7z',
-    'M17 3v14l-4-3V7z',
-    'M17 19v14l-4-4v-7z',
-    'M4 35h12l-3-4H7z',
-    'M3 19v14l4-4v-7z',
-    'M3 3v14l4-3V7z',
-    'M5 18l2-2h6l2 2-2 2H7z',
-  ];
-  const DIGITS = ['012345', '12', '01346', '01236', '1256', '02356', '023456', '012', '0123456', '012356'];
-
-  const drawDigit = (char) => {
-    if (char === '.') {
-      return '<i></i>';
-    }
-    const active = DIGITS[Number(char)];
-    const paths = SEGMENTS.map((path, index) => {
-      const state = active.includes(String(index)) ? 'on' : 'off';
-      return `<path class="${state}" d="${path}"/>`;
-    });
-    return `<svg viewBox="0 0 20 36" aria-hidden="true">${paths.join('')}</svg>`;
-  };
-
-  class FaultFinder extends HTMLElement {
+  class FaultTabs extends HTMLElement {
     connectedCallback() {
-      this.symptoms = [...this.querySelectorAll('[data-symptom]')];
+      const tabs = [...this.querySelectorAll('[data-tab]')];
+      const panels = [...this.querySelectorAll('[data-panel]')];
       this.addEventListener('click', (event) => {
-        const device = event.target.closest('[data-pick]');
-        const symptom = event.target.closest('[data-symptom]');
-        if (device) {
-          this.pickDevice(device.dataset.pick);
+        const picked = event.target.closest('[data-tab]');
+        if (!picked) {
+          return;
         }
-        if (symptom) {
-          event.preventDefault();
-          this.pickSymptom(symptom);
+        for (const tab of tabs) {
+          tab.setAttribute('aria-pressed', String(tab === picked));
+        }
+        for (const panel of panels) {
+          panel.hidden = panel.dataset.panel !== picked.dataset.tab;
         }
       });
-      this.pickDevice(this.querySelector('[data-pick]').dataset.pick);
-    }
-
-    pickDevice(device) {
-      for (const button of this.querySelectorAll('[data-pick]')) {
-        button.setAttribute('aria-pressed', String(button.dataset.pick === device));
-      }
-      for (const image of document.querySelectorAll('[data-photo]')) {
-        image.classList.toggle('is-off', image.dataset.photo !== device);
-      }
-      for (const symptom of this.symptoms) {
-        symptom.hidden = symptom.dataset.of !== device;
-      }
-      this.pickSymptom(this.symptoms.find((symptom) => symptom.dataset.of === device));
-    }
-
-    pickSymptom(symptom) {
-      const { of: device, cause, price } = symptom.dataset;
-      const name = symptom.textContent.trim();
-      for (const item of this.symptoms) {
-        item.setAttribute('aria-current', String(item === symptom));
-      }
-      this.querySelector('[data-out="device"]').textContent = device;
-      this.querySelector('[data-out="symptom"]').textContent = name;
-      this.querySelector('[data-out="cause"]').textContent = cause;
-      const output = this.querySelector('[data-out="price"]');
-      output.innerHTML = [...price].map(drawDigit).join('');
-      output.setAttribute('aria-label', price);
-      this.querySelector('[data-out="link"]').href = symptom.getAttribute('href');
-      const booking = this.querySelector('[data-booking]');
-      booking.dataset.device = device;
-      booking.dataset.note = name;
     }
   }
 
@@ -435,10 +511,11 @@
   fillBusinessInfo();
   addBusinessSchema();
   setupMenu();
+  customElements.define('hero-slider', HeroSlider);
   customElements.define('contact-bar', ContactBar);
   customElements.define('booking-form', BookingForm);
   customElements.define('booking-dialog', BookingDialog);
   customElements.define('site-search', SiteSearch);
-  customElements.define('fault-finder', FaultFinder);
+  customElements.define('fault-tabs', FaultTabs);
   customElements.define('code-lookup', CodeLookup);
 })();
