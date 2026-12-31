@@ -18,7 +18,8 @@ function doPost(event) {
   if (data.trap) {
     return reply(true); 
   }
-  if (!/^(0|84)\d{9}$/.test(phone.replace(/\D/g, '')) || data.consent !== 'on') {
+  const isPhoneValid = /^0(3[2-9]|5[25689]|7[06-9]|8[1-9]|9\d)\d{7}$/.test(phone);
+  if (!isPhoneValid || !clean(data.address, 200) || data.consent !== 'on') {
     return reply(false);
   }
   const order = [

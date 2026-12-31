@@ -681,6 +681,21 @@ tr:target {
 }
 
 /* Form và dialog */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-width: 2px;
+  outline-offset: -1px;
+}
+
+[aria-invalid="true"]:focus-visible {
+  outline-color: var(--signal);
+}
+
+.form ::placeholder {
+  font-weight: 400;
+}
+
 .form .consent {
   grid-template-columns: 24px 1fr;
   gap: 12px;
@@ -696,8 +711,8 @@ tr:target {
   accent-color: var(--ink);
 }
 
-.form .consent [aria-invalid="true"] {
-  outline: 2px solid var(--signal);
+.consent .form__error {
+  grid-column: 2;
 }
 
 booking-form {
@@ -717,10 +732,18 @@ booking-form {
 
 .form [aria-invalid="true"] {
   border-color: var(--signal);
+  background-color: #fff5f2;
+  box-shadow: 0 0 0 1px var(--signal);
+}
+
+.consent [aria-invalid="true"] {
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--signal);
 }
 
 .form__error {
   color: var(--signal);
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -739,6 +762,9 @@ dialog {
   border-radius: 16px;
   background: var(--white);
   color: var(--ink);
+  /* Thanh cuộn làm vuông góc phải của hộp thoại nếu chỉ dùng border-radius. */
+  clip-path: inset(0 round 16px);
+  scrollbar-width: thin;
 }
 
 dialog::backdrop {

@@ -169,6 +169,14 @@
     }
   }
 
+  // Đầu số di động Việt Nam đang dùng.
+  const VN_MOBILE = /^0(?:3[2-9]|5[25689]|7[06-9]|8[1-9]|9\d)\d{7}$/;
+
+  // Đưa +84 912..., 84912..., 0912.345.678 về cùng dạng 0912345678.
+  const toLocalPhone = (value) => value
+    .replaceAll(/[\s.()+-]/g, '')
+    .replace(/^(?:00)?840?/, '0');
+
   class BookingForm extends HTMLElement {
     connectedCallback() {
       if (this.form) {
@@ -177,13 +185,15 @@
       this.innerHTML = `
         <form class="form" novalidate>
           <label>Số điện thoại
-            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912 345 678" required>
+            <span class="form__error" data-error="phone" hidden></span>
+          </label>
+          <label>Địa chỉ
+            <input name="address" autocomplete="street-address" placeholder="Số nhà, đường, phường" required>
+            <span class="form__error" data-error="address" hidden></span>
           </label>
           <label>Họ và tên (không bắt buộc)
             <input name="name" autocomplete="name">
-          </label>
-          <label>Địa chỉ (không bắt buộc)
-            <input name="address" autocomplete="street-address">
           </label>
           <label>Thiết bị
             <select name="device">
@@ -202,9 +212,9 @@
           <label class="consent">
             <input name="consent" type="checkbox" required>
             <span>Tôi đồng ý cho Điện lạnh 24/7 dùng thông tin trên và chuyển cho thợ sửa chữa độc lập nhận việc, để liên hệ, sửa chữa và bảo hành, theo <a href="chinh-sach-bao-mat.html" target="_blank">Chính sách bảo mật</a>.</span>
+            <span class="form__error" data-error="consent" hidden></span>
           </label>
           <input name="trap" hidden tabindex="-1" autocomplete="off">
-          <p class="form__error" role="alert" hidden></p>
           <button class="btn" type="submit">Gửi yêu cầu</button>
         </form>
         <div class="form" data-result hidden>
@@ -218,10 +228,14 @@
         </div>`;
       this.form = this.querySelector('form');
       this.result = this.querySelector('[data-result]');
-      this.error = this.querySelector('.form__error');
       this.button = this.querySelector('[type="submit"]');
       fillContacts(this);
       this.form.addEventListener('submit', (event) => this.submit(event));
+      this.form.addEventListener('input', ({ target }) => {
+        if (target.getAttribute('aria-invalid') === 'true') {
+          this.showError(target.name, '');
+        }
+      });
       this.querySelector('[data-back]').addEventListener('click', () => this.toggleResult(false));
     }
 
@@ -240,31 +254,47 @@
       this.result.hidden = !isDone;
     }
 
+    showError(name, message) {
+      this.form.elements[name].setAttribute('aria-invalid', String(message !== ''));
+      const error = this.querySelector(`[data-error="${name}"]`);
+      error.textContent = message;
+      error.hidden = message === '';
+    }
+
     validate() {
-      const { phone: tel, consent } = this.form.elements;
-      const isTelValid = /^(0|84)\d{9}$/.test(tel.value.replaceAll(/\D/g, ''));
-      tel.setAttribute('aria-invalid', String(!isTelValid));
-      consent.setAttribute('aria-invalid', String(!consent.checked));
-      let message = '';
+      const { phone: tel, address, consent } = this.form.elements;
+      const errors = {
+        phone: '',
+        address: '',
+        consent: '',
+      };
+      if (tel.value.trim() === '') {
+        errors.phone = 'Bạn chưa nhập số điện thoại.';
+      } else if (!VN_MOBILE.test(toLocalPhone(tel.value))) {
+        errors.phone = 'Số di động chưa đúng. Ví dụ: 0912 345 678.';
+      }
+      if (address.value.trim().length < 5) {
+        errors.address = 'Bạn ghi địa chỉ để thợ biết đường đến.';
+      }
       if (!consent.checked) {
-        message = 'Bạn cần đồng ý cho chuyển thông tin để thợ liên hệ.';
-        consent.focus();
+        errors.consent = 'Bạn cần đồng ý để chúng tôi chuyển thông tin cho thợ.';
       }
-      if (!isTelValid) {
-        message = 'Số điện thoại cần đủ 10 số, bắt đầu bằng 0.';
-        tel.focus();
+      for (const [name, message] of Object.entries(errors)) {
+        this.showError(name, message);
       }
-      this.error.textContent = message;
-      this.error.hidden = message === '';
-      return message === '';
+      const firstInvalid = Object.keys(errors).find((name) => errors[name] !== '');
+      if (firstInvalid) {
+        this.form.elements[firstInvalid].focus();
+      }
+      return !firstInvalid;
     }
 
     composeText(data) {
       return [
         'Yêu cầu sửa chữa',
-        `SĐT: ${data.get('phone').trim()}`,
+        `SĐT: ${data.get('phone')}`,
         `Tên: ${data.get('name').trim() || 'chưa ghi'}`,
-        `Địa chỉ: ${data.get('address').trim() || 'chưa ghi'}`,
+        `Địa chỉ: ${data.get('address').trim()}`,
         `Thiết bị: ${data.get('device')}`,
         `Tình trạng: ${data.get('note').trim() || 'chưa ghi'}`,
         `Xuất hóa đơn: ${data.has('invoice') ? 'có' : 'không'}`,
@@ -314,6 +344,7 @@
         return;
       }
       const data = new FormData(this.form);
+      data.set('phone', toLocalPhone(data.get('phone')));
       if (!sheetUrl) {
         this.showZaloText('', data);
         return;
@@ -325,7 +356,7 @@
       this.button.textContent = 'Gửi yêu cầu';
       if (isSent) {
         this.form.reset();
-        this.showResult(`Đã nhận yêu cầu. Chúng tôi sẽ gọi lại số ${data.get('phone').trim()}. Nếu cần gấp, bạn gọi thợ ngay.`, '');
+        this.showResult(`Đã nhận yêu cầu. Chúng tôi sẽ gọi lại số ${data.get('phone')}. Nếu cần gấp, bạn gọi thợ ngay.`, '');
         return;
       }
       this.showZaloText('Chưa gửi được yêu cầu. Bạn có thể gọi thợ hoặc gửi qua Zalo. ', data);
